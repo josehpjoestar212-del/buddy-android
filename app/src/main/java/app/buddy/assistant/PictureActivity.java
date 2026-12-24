@@ -104,8 +104,16 @@ public class PictureActivity extends Screen {
         root.addView(bar, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
         // (drawn under the status bar: the bar keeps its buttons below it, and clear of a cut-out at the side)
         root.setOnApplyWindowInsetsListener((v, in) -> {
-            android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-            bar.setPadding(dp(this, 4) + s.left, s.top + dp(this, 4), dp(this, 4) + s.right, dp(this, 12));
+            int insetLeft, insetTop, insetRight;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets s = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                insetLeft = s.left; insetTop = s.top; insetRight = s.right;
+            } else {
+                insetLeft = in.getSystemWindowInsetLeft();
+                insetTop = in.getSystemWindowInsetTop();
+                insetRight = in.getSystemWindowInsetRight();
+            }
+            bar.setPadding(dp(this, 4) + insetLeft, insetTop + dp(this, 4), dp(this, 4) + insetRight, dp(this, 12));
             return in;
         });
         setContentView(root);
