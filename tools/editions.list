@@ -25,10 +25,11 @@ apk          fdroid build/fdroid/buddy-fdroid-release.apk
 apk          play   build/play/buddy-code-release.apk
 apk          mcp    build/mcp/buddy-mcp-release.apk
 
-# Android 11. Buddy MCP needs 13: only from there can an accessibility service empty the copy of the screen Android keeps
+# github/fdroid: Android 10 (experimental compatibility branch, runtime not yet device-verified).
+# play stays on Android 11. Buddy MCP needs 13: only from there can an accessibility service empty the copy of the screen Android keeps
 # for it, without which a touch could go by an old one.
-min-sdk      github 30
-min-sdk      fdroid 30
+min-sdk      github 29
+min-sdk      fdroid 29
 min-sdk      play   30
 min-sdk      mcp    33
 
